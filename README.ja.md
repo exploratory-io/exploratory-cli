@@ -46,7 +46,7 @@ expl server fetch <id> --json
 expl server token create --name ci
 ```
 
-作ったトークンをシークレットに登録し、`EXPL_SERVER_TOKEN` で渡します。Account Settings > API Keys で作った API キーも、同じように渡せます。GitHub Actions では次のように書きます。ファイル全体は [examples](https://github.com/exploratory-io/exploratory-cli/tree/main/examples) にあります。
+作ったトークンをシークレットに登録し、`EXPL_SERVER_TOKEN` で渡します。Account Settings > API Keys で作った API キーも、同じように渡せます。API キーは `expl server login --with-token` で保存して、以降の呼び出しにも使えます。GitHub Actions では次のように書きます。ファイル全体は [examples](https://github.com/exploratory-io/exploratory-cli/tree/main/examples) にあります。
 
 ```yaml
 - uses: actions/setup-node@v4

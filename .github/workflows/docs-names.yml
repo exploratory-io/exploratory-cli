@@ -1,0 +1,30 @@
+name: docs-names
+
+# Check new references against the released CLI command and flag list.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  names:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tool names in the documents
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git --no-optional-locks -c core.fsmonitor= -c diff.external= worktree add "$RUNNER_TEMP/base" "origin/$BASE_REF"
+          set -- --names docs/tool-names.json --root . --base "$RUNNER_TEMP/base"
+          if [ -f "$RUNNER_TEMP/base/docs/tool-names.json" ]; then
+            set -- "$@" --base-names "$RUNNER_TEMP/base/docs/tool-names.json"
+          fi
+          node tools/docs-names.cjs "$@"

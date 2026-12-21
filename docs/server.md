@@ -39,7 +39,7 @@ expl server token revoke ci
 
 `token create` needs a login made with `expl server login`. `--expires <days>` sets how long the token is valid.
 
-Pass a token, or an API key (create one in Account Settings > API Keys; it starts with `exp_pat_`), with the `EXPL_SERVER_TOKEN` environment variable. The `--token` flag was removed: `expl server` refuses it and exits with code 2.
+Pass a token, or an API key (create one in Account Settings > API Keys; it starts with `exp_pat_`), with the `EXPL_SERVER_TOKEN` environment variable.
 
 To save an API key for later calls, run `expl server login --with-token`. It asks for the key without showing it, or reads it from standard input. You cannot combine it with `--no-browser`. Order of precedence: `EXPL_SERVER_TOKEN`, then what `expl server login` (or `--with-token`) saved.
 

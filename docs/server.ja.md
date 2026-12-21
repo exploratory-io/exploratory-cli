@@ -39,7 +39,7 @@ expl server token revoke ci
 
 `token create` には、`expl server login` で作ったログインが必要です。`--expires <days>` で、トークンの有効日数を指定します。
 
-トークン、または API キー（Account Settings > API Keys で作ります。`exp_pat_` で始まります）は、環境変数 `EXPL_SERVER_TOKEN` で渡します。`--token` フラグは廃止されました。`expl server` に付けると拒否され、終了コード 2 で終わります。
+トークン、または API キー（Account Settings > API Keys で作ります。`exp_pat_` で始まります）は、環境変数 `EXPL_SERVER_TOKEN` で渡します。
 
 以後の呼び出しのために API キーを保存するには、`expl server login --with-token` を実行します。キーは画面に表示せずに尋ねられるか、標準入力から読み込まれます。`--no-browser` とは一緒に使えません。優先順位は、`EXPL_SERVER_TOKEN`、`expl server login`（または `--with-token`）が保存した内容の順です。
 

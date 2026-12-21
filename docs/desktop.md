@@ -19,6 +19,12 @@ expl project use "Sales Analysis"
 expl dashboard get d123 --json
 ```
 
+In v17.3, `expl project diagnose-history` inspects project history and identifies a candidate for recovery without changing the project. Use `--max-commits` to limit how many versions to inspect.
+
+`expl catalog publish-file --file-path /path/to/sales.csv` publishes a CSV or Excel file to the local Data Catalog. Use an absolute path. For Excel, use `--sheet` to select a sheet. Publishing the same file again updates its existing catalog item.
+
+To edit part of a note or dashboard, read it first, then pass `--edits @edits.json` to `expl note edit` or `expl dashboard edit`. When replacing a note's full text or updating a dashboard's structure, pass the `rev` from the latest read as `--base-rev`.
+
 A command that needs exactly one id takes it as the first argument. When a required id is missing, `expl` lists the candidates it can find and exits with code 2. A command that needs a project works on one project: `--project`, then the `EXPL_PROJECT` environment variable, then the project chosen with `expl project use`. The project must be open in Desktop.
 
 Built-in commands: `status`, `tools list`, `tools describe`, `call <tool_name>`, `project use`, `lang`, `skill`, `completion`, `server ...`, `help`.
@@ -43,7 +49,7 @@ They can be placed before or after the command.
 |---|---|
 | `--project <id\|name>` | The project to work on |
 | `--json` | Print the result as JSON, as the tool returned it |
-| `--yes`, `-y` | Skip the confirmation of an operation that is hard to undo |
+| `--yes`, `-y` | Skip the terminal prompt for an operation that is hard to undo |
 | `--no-wait` | Do not wait for a long operation; print its ids and exit |
 | `--timeout <seconds>` | Longest time to wait. Without it, a tool call waits up to 120 seconds for the answer, and waiting for a long operation to finish has no overall limit |
 | `--quiet`, `-q` | No progress output |
@@ -61,9 +67,11 @@ Operations with high risk (publishing, deleting and so on; see the RISK column o
 |---|---|
 | In a terminal, without `--yes` | `Continue? [y/N]`; `y` or `yes` (any case) runs it, anything else cancels (exit code 1) |
 | Not in a terminal, without `--yes` | Nothing runs; exit code 2 |
-| With `--yes` | `expl` runs without asking |
+| With `--yes` | The CLI sends the request without prompting |
 
 `--yes` skips only the question from `expl` itself. Exploratory Desktop also asks you to confirm before it runs a high-risk call. You can skip that in **System Settings > MCP / CLI** with the two switches **Run changes, deletions and publishing without asking** and **Run code and AI processing without asking**. A run with nobody at the keyboard (CI, for example) needs these settings.
+
+Operations that Desktop asks you to confirm include deleting, publishing, unpublishing, and restoring from history. If an operation needs missing R packages, Desktop asks for approval, installs the packages, and continues.
 
 ## Long operations
 

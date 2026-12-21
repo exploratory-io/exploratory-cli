@@ -46,7 +46,7 @@ Create a token once, on a computer where you are signed in:
 expl server token create --name ci
 ```
 
-Store it as a secret and pass it as `EXPL_SERVER_TOKEN`. An API key from Account Settings > API Keys works the same way. A GitHub Actions step looks like this; the full files are in [examples](https://github.com/exploratory-io/exploratory-cli/tree/main/examples).
+Store it as a secret and pass it as `EXPL_SERVER_TOKEN`. An API key from Account Settings > API Keys works the same way. With `expl server login --with-token`, you can also save a key for later calls. A GitHub Actions step looks like this; the full files are in [examples](https://github.com/exploratory-io/exploratory-cli/tree/main/examples).
 
 ```yaml
 - uses: actions/setup-node@v4
