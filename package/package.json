@@ -1,6 +1,6 @@
 {
   "name": "@exploratory/cli",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Command-line interface for Exploratory",
   "bin": {
     "expl": "bin/expl.js"
